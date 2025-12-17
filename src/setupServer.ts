@@ -1,4 +1,3 @@
-import { CustomError, IErrorResponse } from './shared/globals/helpers/error-handler';
 import { Application, json, urlencoded, NextFunction, Request, Response } from 'express';
 import http from 'http';
 import cors from 'cors';
@@ -11,9 +10,10 @@ import { Server } from 'socket.io';
 import { createClient } from 'redis';
 import { createAdapter } from '@socket.io/redis-adapter';
 import 'express-async-errors';
-import { config } from './config';
-import ApplicationRoutes from './routes';
+import { config } from '@root/config';
+import ApplicationRoutes from '@root/routes';
 import Logger from 'bunyan';
+import { CustomError, IErrorResponse } from '@globals/helpers/error-handler';
 
 const SERVER_PORT = 3000;
 const log: Logger = config.createLogger('setupServer');
@@ -110,5 +110,7 @@ export class ChattyServer {
     });
   }
 
-  private socketIOConnection(io: Server): void {}
+  private socketIOConnection(io: Server): void {
+    log.info('socketIOConnection');
+  }
 }
