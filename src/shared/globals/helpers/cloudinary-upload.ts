@@ -1,4 +1,4 @@
-import cloudinary, {UploadApiResponse, UploadApiErrorResponse} from 'cloudinary'
+import cloudinary, { UploadApiResponse, UploadApiErrorResponse } from 'cloudinary';
 
 export function upload(
   file: string,
@@ -15,7 +15,7 @@ export function upload(
         invalidate
       },
       (error: UploadApiErrorResponse | undefined, result: UploadApiResponse | undefined) => {
-        if(error) resolve(error);
+        if (error) resolve(error);
         resolve(result);
       }
     );
