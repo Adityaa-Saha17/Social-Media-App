@@ -15,7 +15,7 @@ import ApplicationRoutes from '@root/routes';
 import Logger from 'bunyan';
 import { CustomError, IErrorResponse } from '@globals/helpers/error-handler';
 
-const SERVER_PORT = 3000;
+const SERVER_PORT = 4000;
 const log: Logger = config.createLogger('setupServer');
 
 export class ChattyServer {
@@ -27,9 +27,9 @@ export class ChattyServer {
 
   public start(): void {
     this.securityMiddleware(this.app);
-    this.globalErrorHandle(this.app);
-    this.routeMiddleware(this.app);
     this.standardMiddleware(this.app);
+    this.routeMiddleware(this.app);
+    this.globalErrorHandle(this.app);
     this.startServer(this.app);
   }
 
@@ -43,7 +43,12 @@ export class ChattyServer {
       })
     );
     app.use(hpp());
-    app.use(helmet());
+    app.use(
+      '/queues',
+      helmet({
+        contentSecurityPolicy: false
+      })
+    );
     app.use(
       cors({
         origin: config.CLIENT_URL,
@@ -69,7 +74,7 @@ export class ChattyServer {
       res.status(HTTP_STATUS.NOT_FOUND).json({ message: `${req.originalUrl} not found` });
     });
 
-    app.use((error: IErrorResponse, req: Request, res: Response, next: NextFunction) => {
+    app.use((error: IErrorResponse, _req: Request, res: Response, next: NextFunction) => {
       log.error(error);
       if (error instanceof CustomError) {
         return res.status(error.statusCode).json(error.serializeError());
@@ -104,12 +109,13 @@ export class ChattyServer {
   }
 
   private startHttpServer(httpServer: http.Server): void {
-    log.info(`Server running on Port ${process.pid}`);
+    log.info(`Server running on PID ${process.pid}`);
     httpServer.listen(SERVER_PORT, () => {
       log.info(`Server running on Port ${SERVER_PORT}`);
     });
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   private socketIOConnection(io: Server): void {
     log.info('socketIOConnection');
   }

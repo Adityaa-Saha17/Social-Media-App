@@ -39,6 +39,15 @@ export class JoiRequestValidatorError extends CustomError {
   }
 }
 
+export class BadRequestError extends CustomError {
+  statusCode = HTTP_STATUS.BAD_REQUEST;
+  status = 'Error';
+
+  constructor(message: string) {
+    super(message);
+  }
+}
+
 export class ServerError extends CustomError {
   statusCode = HTTP_STATUS.SERVICE_UNAVAILABLE;
   status = 'Error';
