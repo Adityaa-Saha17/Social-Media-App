@@ -25,7 +25,7 @@ export class SignUp {
     const { username, email, password, avatarColor, avatarImage } = req.body;
     const checkIfUserExist: IAuthDocument = await authService.getUserByUsernameOrEmail(username, email);
     if (checkIfUserExist) {
-      throw new BadRequestError('Invalid Creadentials');
+      throw new BadRequestError('Invalid credentials');
     }
 
     const authObjectId: Types.ObjectId = new Types.ObjectId();
@@ -57,7 +57,7 @@ export class SignUp {
     const userJWT: string = SignUp.prototype.signToken(authData, userObjectId);
     req.session = { jwt: userJWT };
 
-    res.status(HTTP_STATUS.CREATED).json({ message: 'User Created Succesfully', user: userDataForCache, token: userJWT });
+    res.status(HTTP_STATUS.CREATED).json({ message: 'User Created Successfully', user: userDataForCache, token: userJWT });
   }
 
   private signToken(data: IAuthDocument, userObjectId: Types.ObjectId): string {
