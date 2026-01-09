@@ -95,7 +95,7 @@ export class UserCache extends BaseCache {
     }
   }
 
-  public async getUserfromCache(userId: string): Promise<IUserDocument | null> {
+  public async getUserFromCache(userId: string): Promise<IUserDocument | null> {
     try {
       if (!this.client.isOpen) {
         await this.client.connect();

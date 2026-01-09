@@ -23,7 +23,7 @@ withCredentials: true
 
 {
   "username": "Sanchari",
-  "password": "qwerty"
+  "password": "qwerty1"
 }
 
 ###
@@ -37,3 +37,24 @@ GET {{baseUrl}}/{{urlPath}}/currentuser
 Content-Type: application/json
 Accept: application/json
 withCredentials: true
+
+###
+POST {{baseUrl}}/{{urlPath}}/forgot-password
+Content-Type: application/json
+Accept: application/json
+withCredentials: true
+
+{
+  "email": "byebye@gmail.com"
+}
+
+###
+POST {{baseUrl}}/{{urlPath}}/reset-password/a589da9145ef81932b8f7f1a3e2ec527b48948a8
+Content-Type: application/json
+Accept: application/json
+withCredentials: true
+
+{
+  "password": "qwerty2",
+  "confirmPassword": "qwerty2"
+}
